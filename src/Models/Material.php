@@ -2,6 +2,7 @@
 namespace App\Models;
 use App\Traits\Auditoria;
 
+/** Base comuna per als materials de la biblioteca i el seu estat de préstec. */
 abstract class Material
 {
     use Auditoria;
@@ -17,6 +18,7 @@ abstract class Material
     abstract public function calcularMulta(int $diesRetard): float;
     abstract public function getTipus(): string;
 
+    /** Marca el material com a prestat si està disponible i ho registra a l'auditoria. */
     public function prestar(): bool
     {
         if (!$this->disponible) return false;
@@ -31,6 +33,7 @@ abstract class Material
         $this->registrarAccio('retornat');
     }
 
+    /** Genera el text del material amb el seu tipus i estat actual. */
     public function __toString(): string
     {
         return "[{$this->getTipus()}] #{$this->id} - {$this->titol} ({$this->autor}, {$this->anyPublicacio}) - "

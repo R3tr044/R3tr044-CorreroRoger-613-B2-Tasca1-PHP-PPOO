@@ -1,6 +1,7 @@
 <?php
 namespace App\Interfaces;
 
+/** Contracte per als materials que admeten reserva. */
 interface Reservable
 {
     public function reservar(string $nomUsuari): bool;

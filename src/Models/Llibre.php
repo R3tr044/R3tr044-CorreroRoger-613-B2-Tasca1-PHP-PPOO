@@ -2,6 +2,7 @@
 namespace App\Models;
 use App\Interfaces\Reservable;
 
+/** Llibre amb nombre de pàgines i possibilitat de reserva. */
 class Llibre extends Material implements Reservable
 {
     private int $numeroPagines;
@@ -21,6 +22,7 @@ class Llibre extends Material implements Reservable
         if ($pagines <= 0) throw new \InvalidArgumentException('El nombre de pàgines ha de ser positiu');
         $this->numeroPagines = $pagines;
     }
+    /** Desa la reserva si el llibre encara no en té cap i n'audita l'acció. */
     public function reservar(string $nomUsuari): bool
     {
         if ($this->usuariReserva !== null) return false;
@@ -28,6 +30,7 @@ class Llibre extends Material implements Reservable
         $this->registrarAccio('reservat', $nomUsuari);
         return true;
     }
+    /** Elimina la reserva actual i registra la cancel·lació. */
     public function cancelarReserva(): bool
     {
         if ($this->usuariReserva === null) return false;

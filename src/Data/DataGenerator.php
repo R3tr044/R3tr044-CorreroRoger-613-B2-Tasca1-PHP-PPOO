@@ -6,8 +6,10 @@ use App\Models\Revista;
 use App\Models\DVD;
 use App\Models\Usuari;
 
+/** Crea les dades inicials de mostra per provar les funcionalitats de la biblioteca. */
 class DataGenerator
 {
+    /** Prepara materials, usuaris, dos préstecs actius (un vençut) i una reserva. */
     public static function crear(): Biblioteca
     {
         $b = new Biblioteca('Biblioteca Digital');

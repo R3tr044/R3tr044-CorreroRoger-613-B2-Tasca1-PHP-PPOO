@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 
+/** Relaciona un material amb un usuari i calcula el retard i la multa. */
 class Prestec
 {
     private \DateTime $dataPrestec;
@@ -15,6 +16,7 @@ class Prestec
 
     public function retornar(): void { $this->dataRetorn = new \DateTime(); }
     public function estaActiu(): bool { return $this->dataRetorn === null; }
+    /** Calcula els dies que superen el termini, comptant fins avui o fins al retorn. */
     public function calcularDiesRetard(): int
     {
         $final = $this->dataRetorn ?? new \DateTime();
@@ -23,6 +25,7 @@ class Prestec
     }
     public function calcularMulta(): float { return $this->material->calcularMulta($this->calcularDiesRetard()); }
     public function estaVencut(): bool { return $this->calcularDiesRetard() > 0; }
+    /** Retorna els dies que queden; el valor és negatiu quan el préstec venç. */
     public function getDiesPendents(): int
     {
         $final = new \DateTime();

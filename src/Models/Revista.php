@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 
+/** Revista amb número d'edició; no implementa el contracte de reserva. */
 class Revista extends Material
 {
     private int $numeroEdicio;
