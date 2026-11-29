@@ -26,4 +26,4 @@ Obre `http://localhost:8000/index.php`. Les dades inicials es guarden a la sessi
 
 El projecte usa namespaces PSR-4, classes abstractes, herència, una interfície, un trait, excepcions personalitzades i serialització de la sessió.
 
-Vídeo de demostració: pendent d'afegir.
+Vídeo de demostració: https://drive.google.com/file/d/10uNALbUp2nhLVJgyBtOfi2QQgdoYimct/view?usp=sharing
